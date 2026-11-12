@@ -1,0 +1,6 @@
+﻿.env
+nodered/data/
+influxdb/
+grafana/data/
+mosquitto/data/
+mosquitto/log/

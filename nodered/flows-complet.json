@@ -1,0 +1,2230 @@
+[
+    {
+        "id": "f6f2187d.f17ca8",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "bc061273eb66fa0e",
+        "type": "tab",
+        "label": "Securité",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "broker_local",
+        "type": "mqtt-broker",
+        "name": "Mosquitto local",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered-plateforme",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_base",
+        "type": "ui-base",
+        "name": "Smart Home",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ]
+    },
+    {
+        "id": "ui_theme",
+        "type": "ui-theme",
+        "name": "Thème Smart Home",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "page_salon",
+        "type": "ui-page",
+        "name": "Salon",
+        "ui": "ui_base",
+        "path": "/salon",
+        "icon": "home",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_salon_mesures",
+        "type": "ui-group",
+        "name": "Mesures",
+        "page": "page_salon",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "page_chambre",
+        "type": "ui-page",
+        "name": "Chambre",
+        "ui": "ui_base",
+        "path": "/chambre",
+        "icon": "bed",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 2,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_chambre_mesures",
+        "type": "ui-group",
+        "name": "Mesures",
+        "page": "page_chambre",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_salon_act",
+        "type": "ui-group",
+        "name": "Actionneurs",
+        "page": "page_salon",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_chambre_act",
+        "type": "ui-group",
+        "name": "Actionneurs",
+        "page": "page_chambre",
+        "width": "6",
+        "height": "1",
+        "order": 2,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "page_reglages",
+        "type": "ui-page",
+        "name": "Réglages",
+        "ui": "ui_base",
+        "path": "/reglages",
+        "icon": "tune",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_reglages_seuils",
+        "type": "ui-group",
+        "name": "Seuils des scénarios",
+        "page": "page_reglages",
+        "width": "6",
+        "height": "1",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_salon_statut",
+        "type": "ui-group",
+        "name": "Connexion",
+        "page": "page_salon",
+        "width": "6",
+        "height": "1",
+        "order": 0,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "grp_securite",
+        "type": "ui-group",
+        "name": "Sécurité",
+        "page": "page_reglages",
+        "width": "6",
+        "height": "1",
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "3cc11d24.ff01a2",
+        "type": "comment",
+        "z": "f6f2187d.f17ca8",
+        "name": "WARNING: please check you have started this container with a volume that is mounted to /data\\n otherwise any flow changes are lost when you redeploy or upgrade the container\\n (e.g. upgrade to a more recent node-red docker image).\\n  If you are using named volumes you can ignore this warning.\\n Double click or see info side panel to learn how to start Node-RED in Docker to save your work",
+        "info": "\nTo start docker with a bind mount volume (-v option), for example:\n\n```\ndocker run -it -p 1880:1880 -v /home/user/node_red_data:/data --name mynodered nodered/node-red\n```\n\nwhere `/home/user/node_red_data` is a directory on your host machine where you want to store your flows.\n\nIf you do not do this then you can experiment and redploy flows, but if you restart or upgrade the container the flows will be disconnected and lost. \n\nThey will still exist in a hidden data volume, which can be recovered using standard docker techniques, but that is much more complex than just starting with a named volume as described above.",
+        "x": 350,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "mqtt_in_mesures",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Mesures PREFIXE/maison/+/+",
+        "topic": "PREFIXE/maison/+/+",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 230,
+        "y": 320,
+        "wires": [
+            [
+                "fn_extraire"
+            ]
+        ]
+    },
+    {
+        "id": "fn_extraire",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Extraire + valider",
+        "func": "const parts = msg.topic.split('/');\nconst piece = parts[2];\nconst mesure = parts[3];\nconst regles = {\n  temperature: { min: -20, max: 60 },\n  humidite: { min: 0, max: 100 },\n  luminosite: { min: 0, max: 100 },\n  presence: { min: 0, max: 1, entier: true }\n};\nconst r = regles[mesure];\nif (parts.length !== 4 || !['salon', 'chambre'].includes(piece) || !r) {\n  return [null, null]; // topic qui n'est pas une mesure : ignoré\n}\nconst brut = String(msg.payload).trim();\nconst valeur = Number(brut);\nlet raison = null;\nif (brut === '' || !Number.isFinite(valeur)) raison = 'valeur non numérique';\nelse if (valeur < r.min || valeur > r.max) raison = 'hors plage ' + r.min + ' à ' + r.max;\nelse if (r.entier && valeur !== Math.round(valeur)) raison = 'doit être entier';\nif (raison) {\n  msg.raison = raison;\n  return [null, msg];\n}\nmsg.piece = piece;\nmsg.mesure = mesure;\nmsg.payload = valeur;\nmsg.horodatage = Date.now();\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 320,
+        "wires": [
+            [
+                "debug_ok",
+                "sw_piece_salon",
+                "sw_piece_chambre"
+            ],
+            [
+                "debug_rejet"
+            ]
+        ]
+    },
+    {
+        "id": "debug_ok",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "OK",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 690,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "debug_rejet",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "REJET",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 700,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "sw_piece_salon",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Salon ?",
+        "property": "piece",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "salon",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 190,
+        "y": 460,
+        "wires": [
+            [
+                "sw_mesure_salon"
+            ]
+        ]
+    },
+    {
+        "id": "sw_mesure_salon",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Quelle mesure ?",
+        "property": "mesure",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "temperature",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "humidite",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "luminosite",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "presence",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 370,
+        "y": 460,
+        "wires": [
+            [
+                "g_salon_temp"
+            ],
+            [
+                "g_salon_hum"
+            ],
+            [
+                "g_salon_lum"
+            ],
+            [
+                "chg_salon_pres"
+            ]
+        ]
+    },
+    {
+        "id": "g_salon_temp",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Température salon",
+        "group": "grp_salon_mesures",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Température",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "28",
+                "color": "#ffc800"
+            },
+            {
+                "from": "35",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": 50,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 630,
+        "y": 420,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "g_salon_hum",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidité salon",
+        "group": "grp_salon_mesures",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Humidité",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffc800"
+            },
+            {
+                "from": "30",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "70",
+                "color": "#ffc800"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 620,
+        "y": 460,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "g_salon_lum",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Luminosité salon",
+        "group": "grp_salon_mesures",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Luminosité",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#7f7f7f"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800"
+            },
+            {
+                "from": "60",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 630,
+        "y": 500,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chg_salon_pres",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "0/1 → texte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload = 1 ? 'Présent' : 'Absent'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 610,
+        "y": 560,
+        "wires": [
+            [
+                "t_salon_pres"
+            ]
+        ]
+    },
+    {
+        "id": "t_salon_pres",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_mesures",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Présence salon",
+        "label": "Présence",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 810,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "sw_piece_chambre",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Chambre ?",
+        "property": "piece",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "chambre",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 170,
+        "y": 680,
+        "wires": [
+            [
+                "sw_mesure_chambre"
+            ]
+        ]
+    },
+    {
+        "id": "sw_mesure_chambre",
+        "type": "switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Quelle mesure ?",
+        "property": "mesure",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "temperature",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "humidite",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "luminosite",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "presence",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 4,
+        "x": 370,
+        "y": 680,
+        "wires": [
+            [
+                "g_chambre_temp"
+            ],
+            [
+                "g_chambre_hum"
+            ],
+            [
+                "g_chambre_lum"
+            ],
+            [
+                "chg_chambre_pres"
+            ]
+        ]
+    },
+    {
+        "id": "g_chambre_temp",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Température chambre",
+        "group": "grp_chambre_mesures",
+        "order": 1,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Température",
+        "units": "°C",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "28",
+                "color": "#ffc800"
+            },
+            {
+                "from": "35",
+                "color": "#ea5353"
+            }
+        ],
+        "min": 0,
+        "max": 50,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "g_chambre_hum",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Humidité chambre",
+        "group": "grp_chambre_mesures",
+        "order": 2,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Humidité",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#ffc800"
+            },
+            {
+                "from": "30",
+                "color": "#5cd65c"
+            },
+            {
+                "from": "70",
+                "color": "#ffc800"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 630,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "g_chambre_lum",
+        "type": "ui-gauge",
+        "z": "f6f2187d.f17ca8",
+        "name": "Luminosité chambre",
+        "group": "grp_chambre_mesures",
+        "order": 3,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-34",
+        "gstyle": "needle",
+        "title": "Luminosité",
+        "units": "%",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#7f7f7f"
+            },
+            {
+                "from": "30",
+                "color": "#ffc800"
+            },
+            {
+                "from": "60",
+                "color": "#5cd65c"
+            }
+        ],
+        "min": 0,
+        "max": 100,
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 640,
+        "y": 720,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "chg_chambre_pres",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "0/1 → texte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload = 1 ? 'Présent' : 'Absent'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 610,
+        "y": 780,
+        "wires": [
+            [
+                "t_chambre_pres"
+            ]
+        ]
+    },
+    {
+        "id": "t_chambre_pres",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_chambre_mesures",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Présence chambre",
+        "label": "Présence",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 830,
+        "y": 780,
+        "wires": []
+    },
+    {
+        "id": "mi_l1s",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état lampe1 salon",
+        "topic": "PREFIXE/maison/salon/lampe1/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 880,
+        "wires": [
+            [
+                "ui_l1s",
+                "fn_l1s"
+            ]
+        ]
+    },
+    {
+        "id": "ui_l1s",
+        "type": "ui-switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Lampe 1 salon",
+        "label": "Lampe 1",
+        "group": "grp_salon_act",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "lightbulb",
+        "oncolor": "#f5c518",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "lightbulb-outline",
+        "offcolor": "gray",
+        "x": 470,
+        "y": 860,
+        "wires": [
+            [
+                "mo_l1s",
+                "fn_l1s"
+            ]
+        ]
+    },
+    {
+        "id": "mo_l1s",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set lampe1 salon",
+        "topic": "PREFIXE/maison/salon/lampe1/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 710,
+        "y": 860,
+        "wires": []
+    },
+    {
+        "id": "fn_l1s",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + ' envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 920,
+        "wires": [
+            [
+                "t_l1s"
+            ]
+        ]
+    },
+    {
+        "id": "t_l1s",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Statut lampe1 salon",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 700,
+        "y": 920,
+        "wires": []
+    },
+    {
+        "id": "mi_l2s",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état lampe2 salon",
+        "topic": "PREFIXE/maison/salon/lampe2/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 1040,
+        "wires": [
+            [
+                "ui_l2s",
+                "fn_l2s"
+            ]
+        ]
+    },
+    {
+        "id": "ui_l2s",
+        "type": "ui-switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Lampe 2 salon",
+        "label": "Lampe 2",
+        "group": "grp_salon_act",
+        "order": 3,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "lightbulb",
+        "oncolor": "#f5c518",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "lightbulb-outline",
+        "offcolor": "gray",
+        "x": 470,
+        "y": 1020,
+        "wires": [
+            [
+                "mo_l2s",
+                "fn_l2s"
+            ]
+        ]
+    },
+    {
+        "id": "mo_l2s",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set lampe2 salon",
+        "topic": "PREFIXE/maison/salon/lampe2/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 710,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "fn_l2s",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + ' envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 1080,
+        "wires": [
+            [
+                "t_l2s"
+            ]
+        ]
+    },
+    {
+        "id": "t_l2s",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 4,
+        "width": 3,
+        "height": 1,
+        "name": "Statut lampe2 salon",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 700,
+        "y": 1080,
+        "wires": []
+    },
+    {
+        "id": "mi_vs",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état ventilateur salon",
+        "topic": "PREFIXE/maison/salon/ventilateur/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 1180,
+        "wires": [
+            [
+                "ui_vs",
+                "fn_vs"
+            ]
+        ]
+    },
+    {
+        "id": "ui_vs",
+        "type": "ui-switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Ventilateur salon",
+        "label": "Ventilateur",
+        "group": "grp_salon_act",
+        "order": 5,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "fan",
+        "oncolor": "#0094ce",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "fan-off",
+        "offcolor": "gray",
+        "x": 470,
+        "y": 1160,
+        "wires": [
+            [
+                "mo_vs",
+                "fn_vs"
+            ]
+        ]
+    },
+    {
+        "id": "mo_vs",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set ventilateur salon",
+        "topic": "PREFIXE/maison/salon/ventilateur/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 720,
+        "y": 1160,
+        "wires": []
+    },
+    {
+        "id": "fn_vs",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + ' envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 1220,
+        "wires": [
+            [
+                "t_vs"
+            ]
+        ]
+    },
+    {
+        "id": "t_vs",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 6,
+        "width": 3,
+        "height": 1,
+        "name": "Statut ventilateur salon",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 710,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "mi_bzs",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état buzzer salon",
+        "topic": "PREFIXE/maison/salon/buzzer/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 1320,
+        "wires": [
+            [
+                "ui_bzs",
+                "fn_bzs"
+            ]
+        ]
+    },
+    {
+        "id": "ui_bzs",
+        "type": "ui-switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Buzzer salon",
+        "label": "Buzzer",
+        "group": "grp_salon_act",
+        "order": 7,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "bell-ring",
+        "oncolor": "#ea5353",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "bell-off",
+        "offcolor": "gray",
+        "x": 470,
+        "y": 1300,
+        "wires": [
+            [
+                "mo_bzs",
+                "fn_bzs"
+            ]
+        ]
+    },
+    {
+        "id": "mo_bzs",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set buzzer salon",
+        "topic": "PREFIXE/maison/salon/buzzer/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 710,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "fn_bzs",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + ' envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 1360,
+        "wires": [
+            [
+                "t_bzs"
+            ]
+        ]
+    },
+    {
+        "id": "t_bzs",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 8,
+        "width": 3,
+        "height": 1,
+        "name": "Statut buzzer salon",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 700,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "mi_l1c",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état lampe1 chambre",
+        "topic": "PREFIXE/maison/chambre/lampe1/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 1460,
+        "wires": [
+            [
+                "ui_l1c",
+                "fn_l1c"
+            ]
+        ]
+    },
+    {
+        "id": "ui_l1c",
+        "type": "ui-switch",
+        "z": "f6f2187d.f17ca8",
+        "name": "Lampe 1 chambre",
+        "label": "Lampe 1",
+        "group": "grp_chambre_act",
+        "order": 1,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "lightbulb",
+        "oncolor": "#f5c518",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "lightbulb-outline",
+        "offcolor": "gray",
+        "x": 470,
+        "y": 1440,
+        "wires": [
+            [
+                "mo_l1c",
+                "fn_l1c"
+            ]
+        ]
+    },
+    {
+        "id": "mo_l1c",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set lampe1 chambre",
+        "topic": "PREFIXE/maison/chambre/lampe1/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 720,
+        "y": 1440,
+        "wires": []
+    },
+    {
+        "id": "fn_l1c",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + ' envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 1500,
+        "wires": [
+            [
+                "t_l1c"
+            ]
+        ]
+    },
+    {
+        "id": "t_l1c",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_chambre_act",
+        "order": 2,
+        "width": 3,
+        "height": 1,
+        "name": "Statut lampe1 chambre",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 710,
+        "y": 1500,
+        "wires": []
+    },
+    {
+        "id": "mi_ps",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "état porte salon",
+        "topic": "PREFIXE/maison/salon/porte/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 200,
+        "y": 1600,
+        "wires": [
+            [
+                "ui_ps",
+                "fn_ps",
+                "t_ps_pos"
+            ]
+        ]
+    },
+    {
+        "id": "ui_ps",
+        "type": "ui-slider",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "name": "Porte salon",
+        "label": "Porte (0-180°)",
+        "tooltip": "",
+        "order": 9,
+        "width": 3,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 180,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "x": 460,
+        "y": 1580,
+        "wires": [
+            [
+                "mo_ps",
+                "fn_ps"
+            ]
+        ]
+    },
+    {
+        "id": "mo_ps",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "set porte salon",
+        "topic": "PREFIXE/maison/salon/porte/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 690,
+        "y": 1580,
+        "wires": []
+    },
+    {
+        "id": "fn_ps",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Suivi retour d'état",
+        "func": "const estEtat = typeof msg.topic === 'string' && msg.topic.endsWith('/state');\nlet t = context.get('t');\nif (estEtat) {\n  if (t) { clearTimeout(t); context.set('t', null); }\n  return { payload: '✔ Confirmé : ' + msg.payload + '°' };\n}\nif (t) clearTimeout(t);\ncontext.set('t', setTimeout(() => {\n  context.set('t', null);\n  node.send({ payload: '⏳ En attente de confirmation' });\n}, 3000));\nreturn { payload: '… commande ' + msg.payload + '° envoyée' };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 1640,
+        "wires": [
+            [
+                "t_ps"
+            ]
+        ]
+    },
+    {
+        "id": "t_ps",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 10,
+        "width": 3,
+        "height": 1,
+        "name": "Statut porte salon",
+        "label": "Retour d'état",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 14,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 680,
+        "y": 1640,
+        "wires": []
+    },
+    {
+        "id": "t_ps_pos",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_act",
+        "order": 11,
+        "width": 6,
+        "height": 1,
+        "name": "Porte position réelle",
+        "label": "Position réelle",
+        "format": "{{msg.payload}}°",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 690,
+        "y": 1700,
+        "wires": []
+    },
+    {
+        "id": "mi_stat_salon",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "statut salon",
+        "topic": "PREFIXE/maison/salon/status",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 1760,
+        "wires": [
+            [
+                "chg_stat_salon"
+            ]
+        ]
+    },
+    {
+        "id": "chg_stat_salon",
+        "type": "change",
+        "z": "f6f2187d.f17ca8",
+        "name": "online/offline → texte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "payload = 'online' ? '🟢 En ligne' : '🔴 Hors ligne'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 440,
+        "y": 1760,
+        "wires": [
+            [
+                "t_stat_salon"
+            ]
+        ]
+    },
+    {
+        "id": "t_stat_salon",
+        "type": "ui-text",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_salon_statut",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "name": "Statut ESP32 salon",
+        "label": "Statut de l'ESP32 (salon)",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 690,
+        "y": 1760,
+        "wires": []
+    },
+    {
+        "id": "mi_seuil_temp",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "seuil_temp",
+        "topic": "PREFIXE/maison/config/seuil_temp",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 1860,
+        "wires": [
+            [
+                "ui_seuil_temp"
+            ]
+        ]
+    },
+    {
+        "id": "ui_seuil_temp",
+        "type": "ui-slider",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_reglages_seuils",
+        "name": "Seuil température",
+        "label": "Seuil température (°C)",
+        "tooltip": "",
+        "order": 1,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 15,
+        "max": 40,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "x": 440,
+        "y": 1860,
+        "wires": [
+            [
+                "mo_seuil_temp"
+            ]
+        ]
+    },
+    {
+        "id": "mo_seuil_temp",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "seuil_temp (retained)",
+        "topic": "PREFIXE/maison/config/seuil_temp",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 690,
+        "y": 1860,
+        "wires": []
+    },
+    {
+        "id": "mi_seuil_lum",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "seuil_lum",
+        "topic": "PREFIXE/maison/config/seuil_lum",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 1940,
+        "wires": [
+            [
+                "ui_seuil_lum"
+            ]
+        ]
+    },
+    {
+        "id": "ui_seuil_lum",
+        "type": "ui-slider",
+        "z": "f6f2187d.f17ca8",
+        "group": "grp_reglages_seuils",
+        "name": "Seuil luminosité",
+        "label": "Seuil luminosité (%)",
+        "tooltip": "",
+        "order": 2,
+        "width": 6,
+        "height": 1,
+        "passthru": false,
+        "outs": "end",
+        "topic": "topic",
+        "topicType": "msg",
+        "thumbLabel": "true",
+        "showTicks": "false",
+        "min": 0,
+        "max": 100,
+        "step": 1,
+        "className": "",
+        "iconPrepend": "",
+        "iconAppend": "",
+        "x": 440,
+        "y": 1940,
+        "wires": [
+            [
+                "mo_seuil_lum"
+            ]
+        ]
+    },
+    {
+        "id": "mo_seuil_lum",
+        "type": "mqtt out",
+        "z": "f6f2187d.f17ca8",
+        "name": "seuil_lum (retained)",
+        "topic": "PREFIXE/maison/config/seuil_lum",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 690,
+        "y": 1940,
+        "wires": []
+    },
+    {
+        "id": "ui_abs_sw",
+        "type": "ui-switch",
+        "z": "bc061273eb66fa0e",
+        "name": "Mode absent",
+        "label": "Mode absent",
+        "group": "grp_securite",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 290,
+        "y": 220,
+        "wires": [
+            [
+                "mo_abs_set"
+            ]
+        ]
+    },
+    {
+        "id": "mo_abs_set",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/set",
+        "topic": "PREFIXE/maison/mode/absent/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 570,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "mi_abs_set",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/set",
+        "topic": "PREFIXE/maison/mode/absent/set",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 320,
+        "wires": [
+            [
+                "fn_abs_valid"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_valid",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Valider ON/OFF",
+        "func": "const v = String(msg.payload).trim().toUpperCase();\nif (v !== 'ON' && v !== 'OFF') {\n    node.warn('mode/absent/set ignoré : ' + msg.payload);\n    return null;\n}\nmsg.payload = v;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 320,
+        "wires": [
+            [
+                "mo_abs_state"
+            ]
+        ]
+    },
+    {
+        "id": "mo_abs_state",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state (retained)",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 790,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "mi_abs_state",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 420,
+        "wires": [
+            [
+                "ui_abs_sw",
+                "fn_abs_txt"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_txt",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Texte mode",
+        "func": "msg.payload = (msg.payload === 'ON') ? '🔒 Mode absent actif' : '🏠 Mode absent désactivé';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 460,
+        "wires": [
+            [
+                "ui_abs_txt"
+            ]
+        ]
+    },
+    {
+        "id": "ui_abs_txt",
+        "type": "ui-text",
+        "z": "bc061273eb66fa0e",
+        "group": "grp_securite",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "État du mode",
+        "label": "État",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "mi_sec_pres",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "présence (toutes pièces)",
+        "topic": "PREFIXE/maison/+/presence",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 600,
+        "wires": [
+            [
+                "fn_intrusion"
+            ]
+        ]
+    },
+    {
+        "id": "mi_sec_mode",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 700,
+        "wires": [
+            [
+                "fn_abs_mem"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_mem",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Mémoriser le mode",
+        "func": "flow.set('modeAbsent', String(msg.payload).trim().toUpperCase());\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_intrusion",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Détecter intrusion",
+        "func": "// Ignorer les messages retained (présence périmée)\nif (msg.retain) return null;\nif (String(msg.payload).trim() !== '1') return null;\nif (flow.get('modeAbsent') !== 'ON') return null;\n\nconst parts = msg.topic.split('/');\nconst piece = parts[parts.length - 2];\n\n// Anti-spam : 30 s minimum entre deux alertes\nconst DELAI_MS = 30000;\nconst maintenant = Date.now();\nconst derniere = flow.get('derniereAlerte') || 0;\nif (maintenant - derniere < DELAI_MS) return null;\nflow.set('derniereAlerte', maintenant);\n\nconst texte = 'ALERTE : présence détectée dans ' + piece + ' (mode absent actif)';\nreturn [\n    { payload: 'ON' },\n    { payload: texte },\n    { topic: 'Alerte intrusion', payload: texte }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 600,
+        "wires": [
+            [
+                "mo_sec_buzzer",
+                "tr_buz"
+            ],
+            [
+                "mo_sec_alerte"
+            ],
+            [
+                "ui_sec_notif"
+            ]
+        ]
+    },
+    {
+        "id": "mo_sec_buzzer",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "salon/buzzer/set",
+        "topic": "PREFIXE/maison/salon/buzzer/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 820,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "mo_sec_alerte",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "maison/alerte",
+        "topic": "PREFIXE/maison/alerte",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 820,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "ui_sec_notif",
+        "type": "ui-notification",
+        "z": "bc061273eb66fa0e",
+        "ui": "ui_base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Fermer",
+        "allowConfirm": false,
+        "confirmText": "Confirmer",
+        "raw": false,
+        "className": "",
+        "name": "Notification alerte",
+        "x": 830,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "tr_buz",
+        "type": "trigger",
+        "z": "bc061273eb66fa0e",
+        "name": "Arrêt buzzer après 10 s",
+        "op1": "",
+        "op2": "OFF",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "outputs": 1,
+        "x": 790,
+        "y": 820,
+        "wires": [
+            [
+                "mo_sec_buzzer"
+            ]
+        ]
+    },
+    {
+        "id": "ui_sec_ack",
+        "type": "ui-button",
+        "z": "bc061273eb66fa0e",
+        "group": "grp_securite",
+        "name": "Acquitter",
+        "label": "Acquitter l'alerte",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 300,
+        "y": 820,
+        "wires": [
+            [
+                "fn_ack"
+            ]
+        ]
+    },
+    {
+        "id": "fn_ack",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Acquitter",
+        "func": "// Sortie 1 : couper le buzzer ; sortie 2 : annuler le minuteur de 10 s\nreturn [ { payload: 'OFF' }, { reset: true } ];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 820,
+        "wires": [
+            [
+                "mo_sec_buzzer"
+            ],
+            [
+                "tr_buz"
+            ]
+        ]
+    }
+]

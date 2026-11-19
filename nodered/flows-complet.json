@@ -15,6 +15,14 @@
         "env": []
     },
     {
+        "id": "0f8fe0edf4b02feb",
+        "type": "tab",
+        "label": "Stockage",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "broker_local",
         "type": "mqtt-broker",
         "name": "Mosquitto local",
@@ -272,6 +280,21 @@
         "groupType": "default"
     },
     {
+        "id": "f2e868e89c197180",
+        "type": "influxdb",
+        "hostname": "127.0.0.1",
+        "port": 8086,
+        "protocol": "http",
+        "database": "database",
+        "name": "InfluxDB local ",
+        "usetls": false,
+        "tls": "",
+        "influxdbVersion": "2.0",
+        "url": "http://influxdb:8086",
+        "timeout": 10,
+        "rejectUnauthorized": true
+    },
+    {
         "id": "3cc11d24.ff01a2",
         "type": "comment",
         "z": "f6f2187d.f17ca8",
@@ -320,7 +343,8 @@
             [
                 "debug_ok",
                 "sw_piece_salon",
-                "sw_piece_chambre"
+                "sw_piece_chambre",
+                "ce028f36a83c7b27"
             ],
             [
                 "debug_rejet"
@@ -1822,6 +1846,162 @@
         "wires": []
     },
     {
+        "id": "ce028f36a83c7b27",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "preparer InfluxDB ",
+        "func": "const parts = String(msg.topic || \"\").split(\"/\");\nconst type = parts[parts.length - 1];\nconst piece = parts[parts.length - 2];\nconst brut = String(msg.payload).trim();\nconst valeur = Number(brut);\n\nconst limites = {\n    temperature: [-40, 80],\n    humidite: [0, 100],\n    luminosite: [0, 100],\n    presence: [0, 1]\n};\n\nif (!limites[type] || brut === \"\" || isNaN(valeur) ||\n    valeur < limites[type][0] || valeur > limites[type][1]) {\n    node.warn(\"Ignoré : \" + msg.topic + \" = \" + brut);\n    return null;\n}\n\nmsg.measurement = \"capteurs\";\nmsg.payload = [\n    { valeur: valeur },\n    { piece: piece, type: type }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 150,
+        "y": 380,
+        "wires": [
+            [
+                "d47d5383ee84fb6e"
+            ]
+        ]
+    },
+    {
+        "id": "308bb9685909b2cf",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Etats actionneurs ",
+        "topic": "PREFIXE/maison/+/+/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 220,
+        "wires": [
+            [
+                "b6c3c7cd2618e3d7",
+                "31cd8240b7c9f857"
+            ]
+        ]
+    },
+    {
+        "id": "b6c3c7cd2618e3d7",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Préaprer états ",
+        "func": "const p = String(msg.topic || \"\").split(\"/\");\nif (p.length !== 5 || p[4] !== \"state\") return null;\n\nconst piece = p[2];\nconst equipement = p[3];\nconst brut = String(msg.payload).trim().toUpperCase();\n\nlet valeur;\nif (brut === \"ON\") valeur = 1;\nelse if (brut === \"OFF\") valeur = 0;\nelse {\n    valeur = Number(brut);\n    if (brut === \"\" || isNaN(valeur)) {\n        node.warn(\"Ignoré : \" + msg.topic + \" = \" + brut);\n        return null;\n    }\n}\n\nmsg.measurement = \"etats\";\nmsg.payload = [\n    { valeur: valeur },\n    { piece: piece, equipement: equipement }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 220,
+        "wires": [
+            [
+                "d80749d16b16229d",
+                "d47d5383ee84fb6e"
+            ]
+        ]
+    },
+    {
+        "id": "31cd8240b7c9f857",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "complete",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 840,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "d80749d16b16229d",
+        "type": "debug",
+        "z": "f6f2187d.f17ca8",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 880,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "d47d5383ee84fb6e",
+        "type": "influxdb out",
+        "z": "f6f2187d.f17ca8",
+        "influxdb": "f2e868e89c197180",
+        "name": "Ecriture InfluxDB",
+        "measurement": "",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "tdia2",
+        "bucket": "smarthome",
+        "x": 930,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "4e29d33256000c37",
+        "type": "mqtt in",
+        "z": "f6f2187d.f17ca8",
+        "name": "Alertes",
+        "topic": "PREFIXE/maison/alerte",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 210,
+        "y": 560,
+        "wires": [
+            [
+                "5446887f9e71772f"
+            ]
+        ]
+    },
+    {
+        "id": "5446887f9e71772f",
+        "type": "function",
+        "z": "f6f2187d.f17ca8",
+        "name": "Préparer alertes ",
+        "func": "\nconst texte = String(msg.payload).trim();\nif (texte === \"\") return null;\n\nmsg.measurement = \"alertes\";\nmsg.payload = [\n    { valeur: 1, message: texte },\n    { type: \"intrusion\" }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 560,
+        "wires": [
+            [
+                "d47d5383ee84fb6e"
+            ]
+        ]
+    },
+    {
         "id": "ui_abs_sw",
         "type": "ui-switch",
         "z": "bc061273eb66fa0e",
@@ -2226,5 +2406,43 @@
                 "tr_buz"
             ]
         ]
+    },
+    {
+        "id": "t1a1b2c3d4e5f002",
+        "type": "function",
+        "z": "0f8fe0edf4b02feb",
+        "name": "Test écriture",
+        "func": "msg.payload = [\n    { valeur: 24.5 },\n    { piece: \"salon\", type: \"temperature\" }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 340,
+        "wires": [
+            [
+                "79389240651ff087"
+            ]
+        ]
+    },
+    {
+        "id": "79389240651ff087",
+        "type": "influxdb out",
+        "z": "0f8fe0edf4b02feb",
+        "influxdb": "f2e868e89c197180",
+        "name": "Ecriture InfluxDB",
+        "measurement": "test_capteur ",
+        "precision": "",
+        "retentionPolicy": "",
+        "database": "database",
+        "precisionV18FluxV20": "ms",
+        "retentionPolicyV18Flux": "",
+        "org": "tdia2",
+        "bucket": "smarthome",
+        "x": 830,
+        "y": 240,
+        "wires": []
     }
 ]

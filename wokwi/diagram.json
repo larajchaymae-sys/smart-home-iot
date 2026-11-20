@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "author": "Smart Home",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-esp32-devkit-v1", "id": "esp", "top": -33.7, "left": 91, "attrs": {} },
+    { "type": "wokwi-dht22", "id": "dht1", "top": -153.3, "left": -91.8, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -149.6, "left": 21.42, "attrs": {} },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": -140.8,
+      "left": 135.2,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -70.8,
+      "left": -25,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 14.4,
+      "left": -29.35,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -90,
+      "left": 13.4,
+      "attrs": { "color": "magenta" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 4.8,
+      "left": 9.05,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": -38.2, "left": 470.4, "attrs": {} },
+    { "type": "wokwi-led", "id": "led3", "top": 110, "left": 480, "attrs": { "color": "blue" } },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 170,
+      "left": 480,
+      "rotate": 90,
+      "attrs": { "value": "220" }
+    },
+    { "type": "wokwi-servo", "id": "servo1", "top": 122.8, "left": 268.8, "attrs": {} },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 12, "left": -151.8, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:3V3", "dht1:VCC", "red", [] ],
+    [ "esp:GND.1", "dht1:GND", "black", [] ],
+    [ "esp:D25", "dht1:SDA", "green", [] ],
+    [ "esp:3V3", "pir1:VCC", "red", [] ],
+    [ "esp:GND.1", "pir1:GND", "black", [] ],
+    [ "esp:D27", "pir1:OUT", "green", [] ],
+    [ "esp:3V3", "ldr1:VCC", "red", [] ],
+    [ "esp:GND.1", "ldr1:GND", "black", [] ],
+    [ "esp:D34", "ldr1:AO", "green", [] ],
+    [ "esp:D26", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "esp:GND.1", "black", [] ],
+    [ "esp:D33", "r2:1", "green", [] ],
+    [ "r2:2", "led2:A", "green", [] ],
+    [ "led2:C", "esp:GND.1", "black", [] ],
+    [ "esp:3V3", "relay1:VCC", "red", [] ],
+    [ "esp:GND.1", "relay1:GND", "black", [] ],
+    [ "esp:D14", "relay1:IN", "green", [] ],
+    [ "esp:3V3", "relay1:COM", "red", [] ],
+    [ "relay1:NO", "r3:1", "green", [] ],
+    [ "r3:2", "led3:A", "green", [] ],
+    [ "led3:C", "esp:GND.1", "black", [] ],
+    [ "esp:D13", "servo1:PWM", "orange", [] ],
+    [ "esp:VIN", "servo1:V+", "red", [] ],
+    [ "esp:GND.1", "servo1:GND", "black", [] ],
+    [ "esp:D12", "bz1:1", "green", [] ],
+    [ "esp:GND.1", "bz1:2", "black", [] ]
+  ],
+  "dependencies": {}
+}

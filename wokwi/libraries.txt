@@ -1,0 +1,8 @@
+# Wokwi Library List
+# See https://docs.wokwi.com/guides/libraries
+
+DHT sensor library
+DHT22
+Adafruit Unified Sensor
+PubSubClient
+ESP32Servo

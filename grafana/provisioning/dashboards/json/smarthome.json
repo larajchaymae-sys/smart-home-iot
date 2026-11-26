@@ -1,0 +1,357 @@
+{
+    "schemaVersion":  39,
+    "version":  1,
+    "panels":  [
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "displayName":  "${__field.labels.piece}",
+                                                            "unit":  "celsius"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  1,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Temperature",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"capteurs\" and r._field == \"valeur\" and r.type == \"temperature\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "min":  0,
+                                                            "displayName":  "${__field.labels.piece}",
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  2,
+                       "gridPos":  {
+                                       "y":  0,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Humidite",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"capteurs\" and r._field == \"valeur\" and r.type == \"humidite\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "smooth",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "min":  0,
+                                                            "displayName":  "${__field.labels.piece}",
+                                                            "unit":  "percent",
+                                                            "max":  100
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  3,
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Luminosite",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"capteurs\" and r._field == \"valeur\" and r.type == \"luminosite\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: mean, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "min":  0,
+                                                            "displayName":  "${__field.labels.piece}",
+                                                            "unit":  "none",
+                                                            "max":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  4,
+                       "gridPos":  {
+                                       "y":  8,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Presence (0 ou 1)",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"capteurs\" and r._field == \"valeur\" and r.type == \"presence\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: max, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "min":  0,
+                                                            "displayName":  "${__field.labels.piece} ${__field.labels.equipement}",
+                                                            "unit":  "none",
+                                                            "max":  1
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  5,
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Etats ON/OFF des equipements",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"etats\" and r._field == \"valeur\" and r.equipement != \"porte\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "lineInterpolation":  "stepAfter",
+                                                                           "showPoints":  "auto",
+                                                                           "drawStyle":  "line",
+                                                                           "fillOpacity":  10
+                                                                       },
+                                                            "min":  0,
+                                                            "displayName":  "${__field.labels.piece} ${__field.labels.equipement}",
+                                                            "unit":  "degree",
+                                                            "max":  180
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  6,
+                       "gridPos":  {
+                                       "y":  16,
+                                       "w":  12,
+                                       "x":  12,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Porte (angle)",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"etats\" and r._field == \"valeur\" and r.equipement == \"porte\")\n  |\u003e aggregateWindow(every: v.windowPeriod, fn: last, createEmpty: false)\n  |\u003e keep(columns: [\"_time\", \"_value\", \"piece\", \"equipement\"])",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "timeseries",
+                       "options":  {
+                                       "legend":  {
+                                                      "placement":  "bottom",
+                                                      "displayMode":  "list"
+                                                  },
+                                       "tooltip":  {
+                                                       "mode":  "multi"
+                                                   }
+                                   }
+                   },
+                   {
+                       "fieldConfig":  {
+                                           "defaults":  {
+
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "id":  7,
+                       "gridPos":  {
+                                       "y":  24,
+                                       "w":  24,
+                                       "x":  0,
+                                       "h":  8
+                                   },
+                       "datasource":  {
+                                          "type":  "influxdb",
+                                          "uid":  "influxdb-smarthome"
+                                      },
+                       "title":  "Alertes (mode absent)",
+                       "targets":  [
+                                       {
+                                           "query":  "from(bucket: \"smarthome\")\n  |\u003e range(start: v.timeRangeStart, stop: v.timeRangeStop)\n  |\u003e filter(fn: (r) =\u003e r._measurement == \"alertes\" and r._field == \"message\")\n  |\u003e keep(columns: [\"_time\", \"_value\"])\n  |\u003e group()\n  |\u003e sort(columns: [\"_time\"], desc: true)",
+                                           "datasource":  {
+                                                              "type":  "influxdb",
+                                                              "uid":  "influxdb-smarthome"
+                                                          },
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "type":  "table",
+                       "options":  {
+                                       "showHeader":  true
+                                   }
+                   }
+               ],
+    "tags":  [
+                 "iot"
+             ],
+    "time":  {
+                 "to":  "now",
+                 "from":  "now-1h"
+             },
+    "timezone":  "browser",
+    "refresh":  "10s",
+    "title":  "Smart Home",
+    "uid":  "smarthome-main"
+}

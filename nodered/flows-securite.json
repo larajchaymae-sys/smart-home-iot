@@ -1,0 +1,531 @@
+[
+    {
+        "id": "bc061273eb66fa0e",
+        "type": "tab",
+        "label": "Securité",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ui_abs_sw",
+        "type": "ui-switch",
+        "z": "bc061273eb66fa0e",
+        "name": "Mode absent",
+        "label": "Mode absent",
+        "group": "grp_securite",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "passthru": false,
+        "decouple": "true",
+        "topic": "topic",
+        "topicType": "msg",
+        "style": "",
+        "className": "",
+        "onvalue": "ON",
+        "onvalueType": "str",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "OFF",
+        "offvalueType": "str",
+        "officon": "",
+        "offcolor": "",
+        "x": 290,
+        "y": 220,
+        "wires": [
+            [
+                "mo_abs_set"
+            ]
+        ]
+    },
+    {
+        "id": "mo_abs_set",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/set",
+        "topic": "PREFIXE/maison/mode/absent/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 570,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "mi_abs_set",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/set",
+        "topic": "PREFIXE/maison/mode/absent/set",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 320,
+        "wires": [
+            [
+                "fn_abs_valid"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_valid",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Valider ON/OFF",
+        "func": "const v = String(msg.payload).trim().toUpperCase();\nif (v !== 'ON' && v !== 'OFF') {\n    node.warn('mode/absent/set ignoré : ' + msg.payload);\n    return null;\n}\nmsg.payload = v;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 320,
+        "wires": [
+            [
+                "mo_abs_state"
+            ]
+        ]
+    },
+    {
+        "id": "mo_abs_state",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state (retained)",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 790,
+        "y": 320,
+        "wires": []
+    },
+    {
+        "id": "mi_abs_state",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 290,
+        "y": 420,
+        "wires": [
+            [
+                "ui_abs_sw",
+                "fn_abs_txt"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_txt",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Texte mode",
+        "func": "msg.payload = (msg.payload === 'ON') ? '🔒 Mode absent actif' : '🏠 Mode absent désactivé';\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 460,
+        "wires": [
+            [
+                "ui_abs_txt"
+            ]
+        ]
+    },
+    {
+        "id": "ui_abs_txt",
+        "type": "ui-text",
+        "z": "bc061273eb66fa0e",
+        "group": "grp_securite",
+        "order": 2,
+        "width": 0,
+        "height": 0,
+        "name": "État du mode",
+        "label": "État",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 730,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "mi_sec_pres",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "présence (toutes pièces)",
+        "topic": "PREFIXE/maison/+/presence",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 600,
+        "wires": [
+            [
+                "fn_intrusion"
+            ]
+        ]
+    },
+    {
+        "id": "mi_sec_mode",
+        "type": "mqtt in",
+        "z": "bc061273eb66fa0e",
+        "name": "mode/absent/state",
+        "topic": "PREFIXE/maison/mode/absent/state",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 310,
+        "y": 700,
+        "wires": [
+            [
+                "fn_abs_mem"
+            ]
+        ]
+    },
+    {
+        "id": "fn_abs_mem",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Mémoriser le mode",
+        "func": "flow.set('modeAbsent', String(msg.payload).trim().toUpperCase());\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 550,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "fn_intrusion",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Détecter intrusion",
+        "func": "// Ignorer les messages retained (présence périmée)\nif (msg.retain) return null;\nif (String(msg.payload).trim() !== '1') return null;\nif (flow.get('modeAbsent') !== 'ON') return null;\n\nconst parts = msg.topic.split('/');\nconst piece = parts[parts.length - 2];\n\n// Anti-spam : 30 s minimum entre deux alertes\nconst DELAI_MS = 30000;\nconst maintenant = Date.now();\nconst derniere = flow.get('derniereAlerte') || 0;\nif (maintenant - derniere < DELAI_MS) return null;\nflow.set('derniereAlerte', maintenant);\n\nconst texte = 'ALERTE : présence détectée dans ' + piece + ' (mode absent actif)';\nreturn [\n    { payload: 'ON' },\n    { payload: texte },\n    { topic: 'Alerte intrusion', payload: texte }\n];",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 600,
+        "wires": [
+            [
+                "mo_sec_buzzer",
+                "tr_buz"
+            ],
+            [
+                "mo_sec_alerte"
+            ],
+            [
+                "ui_sec_notif"
+            ]
+        ]
+    },
+    {
+        "id": "mo_sec_buzzer",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "salon/buzzer/set",
+        "topic": "PREFIXE/maison/salon/buzzer/set",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 820,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "mo_sec_alerte",
+        "type": "mqtt out",
+        "z": "bc061273eb66fa0e",
+        "name": "maison/alerte",
+        "topic": "PREFIXE/maison/alerte",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "broker_local",
+        "x": 820,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "ui_sec_notif",
+        "type": "ui-notification",
+        "z": "bc061273eb66fa0e",
+        "ui": "ui_base",
+        "position": "top right",
+        "colorDefault": true,
+        "color": "#000000",
+        "displayTime": "10",
+        "showCountdown": true,
+        "outputs": 0,
+        "allowDismiss": true,
+        "dismissText": "Fermer",
+        "allowConfirm": false,
+        "confirmText": "Confirmer",
+        "raw": false,
+        "className": "",
+        "name": "Notification alerte",
+        "x": 830,
+        "y": 660,
+        "wires": []
+    },
+    {
+        "id": "tr_buz",
+        "type": "trigger",
+        "z": "bc061273eb66fa0e",
+        "name": "Arrêt buzzer après 10 s",
+        "op1": "",
+        "op2": "OFF",
+        "op1type": "nul",
+        "op2type": "str",
+        "duration": "10",
+        "extend": false,
+        "overrideDelay": false,
+        "units": "s",
+        "reset": "",
+        "bytopic": "all",
+        "outputs": 1,
+        "x": 790,
+        "y": 820,
+        "wires": [
+            [
+                "mo_sec_buzzer"
+            ]
+        ]
+    },
+    {
+        "id": "ui_sec_ack",
+        "type": "ui-button",
+        "z": "bc061273eb66fa0e",
+        "group": "grp_securite",
+        "name": "Acquitter",
+        "label": "Acquitter l'alerte",
+        "order": 3,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 300,
+        "y": 820,
+        "wires": [
+            [
+                "fn_ack"
+            ]
+        ]
+    },
+    {
+        "id": "fn_ack",
+        "type": "function",
+        "z": "bc061273eb66fa0e",
+        "name": "Acquitter",
+        "func": "// Sortie 1 : couper le buzzer ; sortie 2 : annuler le minuteur de 10 s\nreturn [ { payload: 'OFF' }, { reset: true } ];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 540,
+        "y": 820,
+        "wires": [
+            [
+                "mo_sec_buzzer"
+            ],
+            [
+                "tr_buz"
+            ]
+        ]
+    },
+    {
+        "id": "grp_securite",
+        "type": "ui-group",
+        "name": "Sécurité",
+        "page": "page_reglages",
+        "width": "6",
+        "height": "1",
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "broker_local",
+        "type": "mqtt-broker",
+        "name": "Mosquitto local",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered-plateforme",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "ui_base",
+        "type": "ui-base",
+        "name": "Smart Home",
+        "path": "/dashboard",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ]
+    },
+    {
+        "id": "page_reglages",
+        "type": "ui-page",
+        "name": "Réglages",
+        "ui": "ui_base",
+        "path": "/reglages",
+        "icon": "tune",
+        "layout": "grid",
+        "theme": "ui_theme",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 3,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "ui_theme",
+        "type": "ui-theme",
+        "name": "Thème Smart Home",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094ce",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "bedba74e70b17530",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.36.1"
+        }
+    }
+]

@@ -23,6 +23,13 @@
         "env": []
     },
     {
+        "id": "sc12tab000000001",
+        "type": "tab",
+        "label": "Scénarios 1-2",
+        "disabled": false,
+        "info": ""
+    },
+    {
         "id": "broker_local",
         "type": "mqtt-broker",
         "name": "Mosquitto local",
@@ -293,6 +300,25 @@
         "url": "http://influxdb:8086",
         "timeout": 10,
         "rejectUnauthorized": true
+    },
+    {
+        "id": "sc12broker000001",
+        "type": "mqtt-broker",
+        "name": "Mosquitto local (scenarios)",
+        "broker": "mosquitto",
+        "port": "1883",
+        "clientid": "nodered-scenarios",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "closeTopic": "",
+        "willTopic": "",
+        "userProps": "",
+        "sessionExpiry": ""
     },
     {
         "id": "3cc11d24.ff01a2",
@@ -2326,6 +2352,86 @@
         "bucket": "smarthome",
         "x": 830,
         "y": 240,
+        "wires": []
+    },
+    {
+        "id": "sc12in00000000001",
+        "type": "mqtt in",
+        "z": "sc12tab000000001",
+        "name": "Mesures et seuils",
+        "topic": "tdia2-chaymae-oumayma/maison/#",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "sc12broker000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 150,
+        "y": 140,
+        "wires": [
+            [
+                "sc12fn00000000001",
+                "sc12fn00000000002"
+            ]
+        ]
+    },
+    {
+        "id": "sc12fn00000000001",
+        "type": "function",
+        "z": "sc12tab000000001",
+        "name": "Scenario 1 : lumiere auto",
+        "func": "const P = 'tdia2-chaymae-oumayma/maison/';\nconst DELAI_EXTINCTION = 30000; // 30 s sans presence\nconst t = msg.topic;\nconst v = Number(msg.payload);\nif (t === P + 'config/seuil_lum') { if (!isNaN(v)) context.set('seuil', v); return null; }\nif (t === P + 'salon/luminosite') { if (isNaN(v)) return null; context.set('lum', v); }\nelse if (t === P + 'salon/presence') {\n    const nouvelle = (v === 1 ? 1 : 0);\n    if (nouvelle !== context.get('pres')) context.set('cmd', undefined); // nouvelle presence : on renvoie l'ordre\n    context.set('pres', nouvelle);\n}\nelse { return null; }\nconst lum = context.get('lum');\nconst pres = context.get('pres');\nif (lum === undefined || pres === undefined) return null;\nconst seuil = context.get('seuil') ?? 30;\nconst now = Date.now();\nif (pres === 1) context.set('derniere', now);\nlet cmd = null;\nif (pres === 1 && lum < seuil) cmd = 'ON';\nelse if (pres === 0 && now - (context.get('derniere') || 0) > DELAI_EXTINCTION) cmd = 'OFF';\nnode.status({text: 'presence=' + pres + ' lum=' + lum + ' seuil=' + seuil});\nif (cmd === null || cmd === context.get('cmd')) return null;\ncontext.set('cmd', cmd);\nreturn { topic: P + 'salon/lampe1/set', payload: cmd };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 100,
+        "wires": [
+            [
+                "sc12out0000000001"
+            ]
+        ]
+    },
+    {
+        "id": "sc12fn00000000002",
+        "type": "function",
+        "z": "sc12tab000000001",
+        "name": "Scenario 2 : ventilation",
+        "func": "const P = 'tdia2-chaymae-oumayma/maison/';\nconst HYST = 1; // degres de marge pour eteindre\nconst t = msg.topic;\nconst v = Number(msg.payload);\nif (t === P + 'config/seuil_temp') { if (!isNaN(v)) context.set('seuil', v); return null; }\nif (t !== P + 'salon/temperature' || isNaN(v)) return null;\nconst seuil = context.get('seuil') ?? 28;\nlet cmd = null;\nif (v > seuil) cmd = 'ON';\nelse if (v < seuil - HYST) cmd = 'OFF';\nnode.status({text: 'temp=' + v + ' seuil=' + seuil});\nif (cmd === null || cmd === context.get('cmd')) return null;\ncontext.set('cmd', cmd);\nreturn { topic: P + 'salon/ventilateur/set', payload: cmd };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 400,
+        "y": 180,
+        "wires": [
+            [
+                "sc12out0000000001"
+            ]
+        ]
+    },
+    {
+        "id": "sc12out0000000001",
+        "type": "mqtt out",
+        "z": "sc12tab000000001",
+        "name": "Commandes des scenarios",
+        "topic": "",
+        "qos": "0",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "sc12broker000001",
+        "x": 680,
+        "y": 140,
         "wires": []
     }
 ]

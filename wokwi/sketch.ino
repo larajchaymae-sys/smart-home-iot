@@ -134,6 +134,7 @@ void setup() {
 
   connecterWiFi();
   client.setServer(MQTT_SERVER, MQTT_PORT);
+  client.setKeepAlive(60);
   client.setCallback(callback);
 }
 
@@ -151,6 +152,7 @@ void loop() {
   // Mesures : publiées toutes les 2 s, sans retain
   if (millis() - dernierEnvoi >= INTERVALLE) {
     dernierEnvoi = millis();
+    publier(BASE "/salon/status", "online", true);
 
     float h = dht.readHumidity();
     float t = dht.readTemperature();

@@ -4,3 +4,5 @@ influxdb/
 grafana/data/
 mosquitto/data/
 mosquitto/log/
+
+__pycache__/

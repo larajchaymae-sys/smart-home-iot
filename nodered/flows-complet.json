@@ -45,6 +45,14 @@
         "info": "Détection d'anomalies de température (z-score glissant, un état par pièce). Écoute maison/+/temperature et publie sur maison/alerte."
     },
     {
+        "id": "5ffaefb0df0f243b",
+        "type": "tab",
+        "label": "Telegram",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "broker_local",
         "type": "mqtt-broker",
         "name": "Mosquitto local",
@@ -334,6 +342,33 @@
         "willTopic": "",
         "userProps": "",
         "sessionExpiry": ""
+    },
+    {
+        "id": "89cccb7c79230121",
+        "type": "telegram bot",
+        "botname": "SmartHome",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
     },
     {
         "id": "3cc11d24.ff01a2",
@@ -2610,6 +2645,137 @@
         "statusType": "auto",
         "x": 750,
         "y": 130,
+        "wires": []
+    },
+    {
+        "id": "05b19c618e5fbf88",
+        "type": "telegram receiver",
+        "z": "5ffaefb0df0f243b",
+        "name": "",
+        "bot": "89cccb7c79230121",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 270,
+        "y": 260,
+        "wires": [
+            [
+                "2c12d26fbd45be58"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "2c12d26fbd45be58",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "tg_in",
+        "type": "mqtt in",
+        "z": "5ffaefb0df0f243b",
+        "name": "Alertes vers Telegram",
+        "topic": "tdia2-chaymae-oumayma/maison/alerte",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 380,
+        "wires": [
+            [
+                "tg_fn"
+            ]
+        ]
+    },
+    {
+        "id": "tg_fn",
+        "type": "function",
+        "z": "5ffaefb0df0f243b",
+        "name": "Préparer message Telegram",
+        "func": "// Alerte Telegram : un message de maison/alerte devient un message Telegram\nif (msg.retain) return null;\nconst texte = String(msg.payload === undefined ? '' : msg.payload).trim();\nif (!texte) return null;\nconst chatId = Number(env.get('TELEGRAM_CHAT_ID'));\nif (!Number.isFinite(chatId) || !chatId) {\n    node.status({ fill: 'red', shape: 'ring', text: 'TELEGRAM_CHAT_ID manquant' });\n    return null;\n}\nmsg.payload = { chatId: chatId, type: 'message', content: '🔔 SmartHome\\n' + texte };\nnode.status({ fill: 'green', shape: 'dot', text: 'transmis à Telegram : ' + texte.slice(0, 40) });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 380,
+        "wires": [
+            [
+                "tg_dbg",
+                "12c60fa6a9aa9ed6"
+            ]
+        ]
+    },
+    {
+        "id": "tg_dbg",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "Aperçu message Telegram",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "12c60fa6a9aa9ed6",
+        "type": "telegram sender",
+        "z": "5ffaefb0df0f243b",
+        "name": "",
+        "bot": "89cccb7c79230121",
+        "haserroroutput": true,
+        "outputs": 2,
+        "x": 710,
+        "y": 460,
+        "wires": [
+            [],
+            [
+                "e01535f81ed109a5"
+            ]
+        ]
+    },
+    {
+        "id": "e01535f81ed109a5",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 460,
         "wires": []
     }
 ]

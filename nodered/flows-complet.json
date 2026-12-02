@@ -30,6 +30,21 @@
         "info": ""
     },
     {
+        "id": "3a268a736cab7541",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "an01tab000000001",
+        "type": "tab",
+        "label": "Anomalies",
+        "disabled": false,
+        "info": "Détection d'anomalies de température (z-score glissant, un état par pièce). Écoute maison/+/temperature et publie sur maison/alerte."
+    },
+    {
         "id": "broker_local",
         "type": "mqtt-broker",
         "name": "Mosquitto local",
@@ -1895,7 +1910,7 @@
         "type": "function",
         "z": "f6f2187d.f17ca8",
         "name": "Préparer alertes ",
-        "func": "\nconst texte = String(msg.payload).trim();\nif (texte === \"\") return null;\n\nmsg.measurement = \"alertes\";\nmsg.payload = [\n    { valeur: 1, message: texte },\n    { type: \"intrusion\" }\n];\nreturn msg;",
+        "func": "\nconst texte = String(msg.payload).trim();\nif (texte === \"\") return null;\n\n// Étiquette selon le texte : anomalie de température ou intrusion (alertes de présence)\nconst type = texte.startsWith(\"ANOMALIE\") ? \"anomalie\" : \"intrusion\";\n\nmsg.measurement = \"alertes\";\nmsg.payload = [\n    { valeur: 1, message: texte },\n    { type: type }\n];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2432,6 +2447,169 @@
         "broker": "sc12broker000001",
         "x": 680,
         "y": 140,
+        "wires": []
+    },
+    {
+        "id": "t7_in_set",
+        "type": "mqtt in",
+        "z": "3a268a736cab7541",
+        "name": "T7 écoute set",
+        "topic": "tdia2-chaymae-oumayma/maison/+/+/set",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 270,
+        "y": 380,
+        "wires": [
+            [
+                "t7_fn"
+            ]
+        ]
+    },
+    {
+        "id": "t7_in_state",
+        "type": "mqtt in",
+        "z": "3a268a736cab7541",
+        "name": "T7 écoute state",
+        "topic": "tdia2-chaymae-oumayma/maison/+/+/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 280,
+        "y": 440,
+        "wires": [
+            [
+                "t7_fn"
+            ]
+        ]
+    },
+    {
+        "id": "t7_fn",
+        "type": "function",
+        "z": "3a268a736cab7541",
+        "name": "Attente confirmation 3 s",
+        "func": "const parts = msg.topic.split('/');\nconst kind = parts[parts.length - 1];\nconst key = parts[parts.length - 3] + '/' + parts[parts.length - 2];\nconst timers = context.get('timers') || {};\nif (kind === 'set') {\n    if (timers[key]) clearTimeout(timers[key]);\n    timers[key] = setTimeout(() => {\n        delete timers[key];\n        node.send({ payload: '⏳ ' + key + ' : en attente de confirmation' });\n    }, 3000);\n    context.set('timers', timers);\n    return null;\n}\nif (kind === 'state') {\n    if (timers[key]) {\n        clearTimeout(timers[key]);\n        delete timers[key];\n        context.set('timers', timers);\n    }\n    return { payload: '✔ ' + key + ' : confirmé' };\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 400,
+        "wires": [
+            [
+                "t7_ui"
+            ]
+        ]
+    },
+    {
+        "id": "t7_ui",
+        "type": "ui-text",
+        "z": "3a268a736cab7541",
+        "group": "grp_salon_act",
+        "order": 99,
+        "width": 0,
+        "height": 0,
+        "name": "T7 statut commande",
+        "label": "Statut commande",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 770,
+        "y": 410,
+        "wires": []
+    },
+    {
+        "id": "an01in00000000001",
+        "type": "mqtt in",
+        "z": "an01tab000000001",
+        "name": "Températures (toutes pièces)",
+        "topic": "tdia2-chaymae-oumayma/maison/+/temperature",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "sc12broker000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "an01fn00000000001"
+            ]
+        ]
+    },
+    {
+        "id": "an01fn00000000001",
+        "type": "function",
+        "z": "an01tab000000001",
+        "name": "Détecter anomalie",
+        "func": "// Détection d'anomalies de température : z-score sur une fenêtre glissante, un état par pièce\nconst N = 30;            // taille de la fenêtre (dernières mesures)\nconst K = 3;             // anomalie si l'écart à la moyenne dépasse K écarts-types\nconst MIN = 15;          // mesures minimum avant de détecter (après un démarrage)\nconst SIGMA_MIN = 0.2;   // plancher de l'écart-type (°C)\nconst DELAI_MS = 30000;  // délai minimal entre deux alertes d'une même pièce\n\nif (msg.retain) return null;\nconst valeur = Number(String(msg.payload).trim());\nif (!Number.isFinite(valeur)) return null;\nconst parts = String(msg.topic).split('/');\nconst piece = parts[parts.length - 2];\n\nconst etats = context.get('etats') || {};\nconst e = etats[piece] || { fenetre: [], derniere: 0 };\nlet alerte = null;\nlet anormale = false;\n\nif (e.fenetre.length >= MIN) {\n  const n = e.fenetre.length;\n  const moyenne = e.fenetre.reduce((s, x) => s + x, 0) / n;\n  const variance = e.fenetre.reduce((s, x) => s + (x - moyenne) * (x - moyenne), 0) / n;\n  const sigma = Math.max(Math.sqrt(variance), SIGMA_MIN);\n  const z = Math.abs(valeur - moyenne) / sigma;\n  node.status({ fill: z > K ? 'red' : 'green', shape: 'dot', text: piece + ' : ' + valeur.toFixed(1) + ' (moy ' + moyenne.toFixed(1) + ', z ' + z.toFixed(1) + ')' });\n  if (z > K) {\n    anormale = true;\n    const maintenant = Date.now();\n    if (maintenant - e.derniere >= DELAI_MS) {\n      e.derniere = maintenant;\n      alerte = { payload: 'ANOMALIE : température inhabituelle dans ' + piece + ' (' + valeur.toFixed(1) + ' °C, moyenne ' + moyenne.toFixed(1) + ' °C)' };\n    }\n  }\n} else {\n  node.status({ fill: 'grey', shape: 'ring', text: piece + ' : apprentissage ' + e.fenetre.length + '/' + MIN });\n}\n\nif (!anormale) {\n  e.fenetre.push(valeur);\n  if (e.fenetre.length > N) e.fenetre.shift();\n}\netats[piece] = e;\ncontext.set('etats', etats);\nreturn alerte;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 100,
+        "wires": [
+            [
+                "an01out0000000001",
+                "an01dbg0000000001"
+            ]
+        ]
+    },
+    {
+        "id": "an01out0000000001",
+        "type": "mqtt out",
+        "z": "an01tab000000001",
+        "name": "maison/alerte (anomalie)",
+        "topic": "tdia2-chaymae-oumayma/maison/alerte",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "sc12broker000001",
+        "x": 750,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "an01dbg0000000001",
+        "type": "debug",
+        "z": "an01tab000000001",
+        "name": "Anomalie détectée",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 130,
         "wires": []
     }
 ]

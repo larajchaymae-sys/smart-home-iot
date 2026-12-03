@@ -23,7 +23,7 @@ python simulateurs\chambre.py --scenario chaleur
 python simulateurs\chambre.py --broker localhost --interval 5
 ```
 
-Options : `--broker`, `--port`, `--prefix` (défaut `tdia2-chaymae-oumayma`), `--piece`, `--interval`, `--scenario`.
+Options : `--broker`, `--port`, `--prefix` (défaut `tdia2-chaymae-oumayma`), `--piece`, `--interval`,   `--scenario`,`--stable` .
 
 | Scénario | Effet |
 |---|---|
@@ -31,5 +31,17 @@ Options : `--broker`, `--port`, `--prefix` (défaut `tdia2-chaymae-oumayma`), `-
 | `chaleur` | température d'environ 35 °C |
 | `presence` | présence = 1 en continu |
 | `nuit` | luminosité à 5 |
-
+| `anomalie` | température stable (21 °C) pendant `--stable` secondes (défaut 300), puis un pic de +8 °C pendant 6 s, puis retour à la normale |
 Arrêt : Ctrl+C. Le script se connecte directement au Mosquitto local : il fonctionne sans Wokwi.
+## Scénario anomalie
+
+Sert à tester la détection d'anomalies de température.
+
+python simulateurs\chambre.py --scenario anomalie
+python simulateurs\chambre.py --scenario anomalie --stable 20   (test rapide)
+
+- Phase 1 : température à 21 °C avec un très léger bruit (graine fixe, donc reproductible), pendant 5 minutes.
+- Phase 2 : pic de +8 °C (environ 29 °C) pendant 6 s, puis retour à 21 °C.
+- Le script affiche l'heure exacte du pic (`>>> PIC a HH:MM:SS`), pour mesurer le délai de détection.
+- Le pic dépasse 28 °C : il peut déclencher l'alerte Grafana, c'est normal.
+- Humidité, luminosité et présence restent comme dans le scénario `normal`.

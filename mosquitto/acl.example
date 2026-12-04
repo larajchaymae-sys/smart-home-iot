@@ -1,0 +1,11 @@
+user nodered
+topic readwrite tdia2-chaymae-oumayma/maison/#
+
+user simulateur
+topic write tdia2-chaymae-oumayma/maison/chambre/temperature
+topic write tdia2-chaymae-oumayma/maison/chambre/humidite
+topic write tdia2-chaymae-oumayma/maison/chambre/luminosite
+topic write tdia2-chaymae-oumayma/maison/chambre/presence
+
+user pont
+topic readwrite tdia2-chaymae-oumayma/maison/#

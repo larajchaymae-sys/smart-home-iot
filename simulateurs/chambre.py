@@ -8,31 +8,46 @@ La lampe de la chambre est geree par l'ESP32 (Wokwi) : ce script ne touche pas a
 Exemples :
   python simulateurs/chambre.py
   python simulateurs/chambre.py --scenario chaleur
+  python simulateurs/chambre.py --scenario anomalie
+  python simulateurs/chambre.py --scenario anomalie --stable 20
   python simulateurs/chambre.py --broker localhost --interval 5
+  python simulateurs/chambre.py --user simulateur --password MDP2
 """
 import argparse
 import math
+import os
 import random
 import sys
 import threading
 import time
+from datetime import datetime
 
 import paho.mqtt.client as mqtt
+
+PIC_HAUSSE = 8.0   # degres ajoutes pendant le pic (scenario anomalie)
+PIC_DUREE = 6.0    # duree du pic en secondes (scenario anomalie)
 
 
 def lire_arguments():
     p = argparse.ArgumentParser(description="Simulateur de la chambre (MQTT)")
     p.add_argument("--broker", default="localhost", help="adresse du broker (defaut : localhost)")
     p.add_argument("--port", type=int, default=1883, help="port MQTT (defaut : 1883)")
+    p.add_argument("--user", default=os.environ.get("MQTT_USER"),
+                   help="utilisateur MQTT (sinon variable MQTT_USER ; vide = connexion anonyme)")
+    p.add_argument("--password", default=os.environ.get("MQTT_PASSWORD"),
+                   help="mot de passe MQTT (sinon variable MQTT_PASSWORD)")
     p.add_argument("--prefix", default="tdia2-chaymae-oumayma", help="prefixe de groupe des topics")
     p.add_argument("--piece", default="chambre", help="nom de la piece (defaut : chambre)")
     p.add_argument("--interval", type=float, default=2.0, help="secondes entre deux mesures (defaut : 2)")
     p.add_argument(
         "--scenario",
-        choices=["normal", "chaleur", "presence", "nuit"],
+        choices=["normal", "chaleur", "presence", "nuit", "anomalie"],
         default="normal",
-        help="chaleur : 35 C ; presence : presence=1 en continu ; nuit : luminosite 5",
+        help="chaleur : 35 C ; presence : presence=1 en continu ; nuit : luminosite 5 ; "
+             "anomalie : temperature stable puis un pic bref",
     )
+    p.add_argument("--stable", type=float, default=300.0,
+                   help="anomalie : duree de la phase stable en secondes (defaut : 300)")
     return p.parse_args()
 
 
@@ -43,6 +58,8 @@ def main():
 
     client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id=f"{a.prefix}-{a.piece}-sim")
     client.reconnect_delay_set(min_delay=1, max_delay=30)
+    if a.user:
+        client.username_pw_set(a.user, a.password)
 
     def on_connect(c, userdata, flags, reason_code, properties):
         if reason_code.is_failure:
@@ -65,16 +82,21 @@ def main():
         return 1
     client.loop_start()
     if not connecte.wait(timeout=10):
-        print("Pas de reponse du broker apres 10 s, arret.")
+        print("Pas de connexion apres 10 s (broker arrete, ou identifiants refuses), arret.")
         client.loop_stop()
         return 1
 
     print(f"Topics : {base}/temperature, humidite, luminosite, presence (scenario : {a.scenario})")
+    if a.scenario == "anomalie":
+        print(f"Phase stable de {a.stable:.0f} s, puis pic de +{PIC_HAUSSE:.0f} C pendant {PIC_DUREE:.0f} s.")
     print("Ctrl+C pour arreter.")
 
     t0 = time.time()
     presence = 0
     derniere_pub_presence = 0.0
+    rng = random.Random(42)   # bruit reproductible pour le scenario anomalie
+    heure_pic = None
+    fin_pic_annoncee = False
     try:
         while True:
             t = time.time() - t0
@@ -86,6 +108,17 @@ def main():
                 temperature = 35 + random.uniform(-0.2, 0.2)
             if a.scenario == "nuit":
                 luminosite = 5
+
+            if a.scenario == "anomalie":
+                temperature = 21 + rng.uniform(-0.05, 0.05)
+                if a.stable <= t < a.stable + PIC_DUREE:
+                    temperature += PIC_HAUSSE
+                    if heure_pic is None:
+                        heure_pic = datetime.now()
+                        print(f">>> PIC a {heure_pic:%H:%M:%S} (+{PIC_HAUSSE:.0f} C pendant {PIC_DUREE:.0f} s)")
+                elif t >= a.stable + PIC_DUREE and not fin_pic_annoncee:
+                    fin_pic_annoncee = True
+                    print(">>> Fin du pic, retour a la normale.")
 
             if a.scenario == "presence":
                 nouvelle = 1

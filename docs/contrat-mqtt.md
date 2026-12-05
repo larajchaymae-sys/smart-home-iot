@@ -48,9 +48,11 @@ Les valeurs par défaut sont celles utilisées par les scénarios tant qu'aucun 
 
 | Topic | Contenu | QoS | Retain |
 |---|---|---|---|
-| `maison/alerte` | texte libre, ex. `ALERTE : présence détectée dans <piece> (mode absent actif)` | 1 | non |
+| `maison/alerte` | texte libre, ex. `ALERTE : présence détectée dans <piece> (mode absent actif)` ou `ANOMALIE : température inhabituelle dans <piece> (<valeur> °C, moyenne <moyenne> °C)` | 1 | non |
 
 Un message vide est ignoré par le stockage InfluxDB.
+
+Dans InfluxDB, ces alertes sont enregistrées dans la mesure `alertes` (champs `message` et `valeur`) avec l'étiquette `type` : `anomalie` pour les messages `ANOMALIE : ...` et `intrusion` pour les messages `ALERTE : ...` du mode absent (comportement observé).
 
 ## Mode absent
 
@@ -65,8 +67,22 @@ L'état est publié par Node-RED (nœuds « Valider ON/OFF » puis « mode/absen
 
 - Scénario 1, lumière automatique : `ON` sur `maison/salon/lampe1/set` si présence = 1 et luminosité < seuil ; `OFF` 30 s après la fin de présence.
 - Scénario 2, ventilation : `ON` sur `maison/salon/ventilateur/set` si température > seuil ; `OFF` si température < seuil − 1.
-- Scénario 3, mode absent : une présence (`1`, hors message retain) pendant le mode absent déclenche une alerte sur `maison/alerte`, avec un délai minimal de 30 s entre deux alertes. Le branchement exact de la commande du buzzer n'est pas vérifié dans cette lecture.
+- Scénario 3, mode absent : une présence (`1`, hors message retain) pendant le mode absent déclenche une alerte sur `maison/alerte`, avec un délai minimal de 30 s entre deux alertes. Quand l'intrusion est détectée (fonction « Détecter intrusion », alimentée par la présence de toutes les pièces et par l'état du mode absent), Node-RED envoie une commande sur `maison/salon/buzzer/set`, publie le message sur `maison/alerte` et affiche une notification dans le dashboard. Un nœud « Arrêt buzzer après 10 s » est relié à `maison/salon/buzzer/set` et coupe le buzzer au bout de 10 s ; le bouton « Acquitter » du dashboard agit aussi sur le buzzer et sur ce minuteur.
+
+## Détection d'anomalies de température (Node-RED)
+
+Un détecteur écoute `maison/+/temperature` (toutes les pièces, messages retain ignorés) et garde un état par pièce. Il calcule la moyenne et l'écart-type des 30 dernières mesures. Une mesure est anormale si son écart à la moyenne dépasse 3 écarts-types (plancher de l'écart-type : 0,2 °C). Il n'alerte pas pendant l'apprentissage (15 mesures après un démarrage) et au plus une fois toutes les 30 s par pièce. Une mesure anormale n'est pas ajoutée à la fenêtre de référence.
+
+Recalibrage : si la température reste anormale pendant 20 s, la valeur courante devient la nouvelle référence et le détecteur ré-apprend pendant 15 mesures. Un saut durable donne donc une seule alerte, puis le silence. Limite : pendant ce ré-apprentissage (environ 30 s à 2 s d'intervalle), une nouvelle anomalie n'est pas détectée.
+
+Le détecteur est indépendant du seuil du scénario 2.
+
+## Alertes Telegram
+
+Les messages publiés sur `maison/alerte` sont aussi envoyés sur Telegram. Le jeton du bot et l'identifiant de discussion viennent des variables d'environnement `TELEGRAM_BOT_TOKEN` et `TELEGRAM_CHAT_ID` (fichier `.env`, jamais commité). Une panne de Telegram ou d'Internet n'empêche pas le dashboard, les scénarios ni le stockage de fonctionner.
 
 ## Correspondance avec le pont
 
 Les topics `+/+/set`, `config/+` et `alerte` sont transmis du Mosquitto local vers le broker public. Les topics de mesures, `+/+/state` et `+/status` font le chemin inverse. Détails dans `pont-mqtt.md`.
+
+`maison/alerte` est transmis au broker public : les alertes (intrusion et anomalie) y transitent donc aussi, en clair.

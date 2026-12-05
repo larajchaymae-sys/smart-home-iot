@@ -30,6 +30,29 @@
         "info": ""
     },
     {
+        "id": "3a268a736cab7541",
+        "type": "tab",
+        "label": "Flux 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "an01tab000000001",
+        "type": "tab",
+        "label": "Anomalies",
+        "disabled": false,
+        "info": "Détection d'anomalies de température (z-score glissant, un état par pièce). Écoute maison/+/temperature et publie sur maison/alerte."
+    },
+    {
+        "id": "5ffaefb0df0f243b",
+        "type": "tab",
+        "label": "Telegram",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
         "id": "broker_local",
         "type": "mqtt-broker",
         "name": "Mosquitto local",
@@ -129,7 +152,7 @@
         "page": "page_salon",
         "width": "6",
         "height": "1",
-        "order": 1,
+        "order": 2,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -191,7 +214,7 @@
         "page": "page_salon",
         "width": "6",
         "height": "1",
-        "order": 2,
+        "order": 3,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -253,7 +276,7 @@
         "page": "page_reglages",
         "width": "6",
         "height": "1",
-        "order": 1,
+        "order": 2,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -266,7 +289,7 @@
         "page": "page_salon",
         "width": "6",
         "height": "1",
-        "order": 0,
+        "order": 1,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -279,7 +302,7 @@
         "page": "page_reglages",
         "width": "6",
         "height": "1",
-        "order": -1,
+        "order": 1,
         "showTitle": true,
         "className": "",
         "visible": "true",
@@ -319,6 +342,33 @@
         "willTopic": "",
         "userProps": "",
         "sessionExpiry": ""
+    },
+    {
+        "id": "89cccb7c79230121",
+        "type": "telegram bot",
+        "botname": "SmartHome",
+        "usernames": "",
+        "chatids": "",
+        "baseapiurl": "",
+        "testenvironment": false,
+        "updatemode": "polling",
+        "pollinterval": 300,
+        "usesocks": false,
+        "sockshost": "",
+        "socksprotocol": "socks5",
+        "socksport": 6667,
+        "socksusername": "anonymous",
+        "sockspassword": "",
+        "bothost": "",
+        "botpath": "",
+        "localbothost": "0.0.0.0",
+        "localbotport": 8443,
+        "publicbotport": 8443,
+        "privatekey": "",
+        "certificate": "",
+        "useselfsignedcertificate": false,
+        "sslterminated": false,
+        "verboselogging": false
     },
     {
         "id": "3cc11d24.ff01a2",
@@ -1079,7 +1129,7 @@
         "name": "Ventilateur salon",
         "label": "Ventilateur",
         "group": "grp_salon_act",
-        "order": 5,
+        "order": 3,
         "width": 3,
         "height": 1,
         "passthru": false,
@@ -1148,7 +1198,7 @@
         "type": "ui-text",
         "z": "f6f2187d.f17ca8",
         "group": "grp_salon_act",
-        "order": 6,
+        "order": 4,
         "width": 3,
         "height": 1,
         "name": "Statut ventilateur salon",
@@ -1196,7 +1246,7 @@
         "name": "Buzzer salon",
         "label": "Buzzer",
         "group": "grp_salon_act",
-        "order": 7,
+        "order": 5,
         "width": 3,
         "height": 1,
         "passthru": false,
@@ -1265,7 +1315,7 @@
         "type": "ui-text",
         "z": "f6f2187d.f17ca8",
         "group": "grp_salon_act",
-        "order": 8,
+        "order": 6,
         "width": 3,
         "height": 1,
         "name": "Statut buzzer salon",
@@ -1432,7 +1482,7 @@
         "name": "Porte salon",
         "label": "Porte (0-180°)",
         "tooltip": "",
-        "order": 9,
+        "order": 7,
         "width": 3,
         "height": 1,
         "passthru": false,
@@ -1499,7 +1549,7 @@
         "type": "ui-text",
         "z": "f6f2187d.f17ca8",
         "group": "grp_salon_act",
-        "order": 10,
+        "order": 8,
         "width": 3,
         "height": 1,
         "name": "Statut porte salon",
@@ -1523,7 +1573,7 @@
         "type": "ui-text",
         "z": "f6f2187d.f17ca8",
         "group": "grp_salon_act",
-        "order": 11,
+        "order": 9,
         "width": 6,
         "height": 1,
         "name": "Porte position réelle",
@@ -1895,7 +1945,7 @@
         "type": "function",
         "z": "f6f2187d.f17ca8",
         "name": "Préparer alertes ",
-        "func": "\nconst texte = String(msg.payload).trim();\nif (texte === \"\") return null;\n\nmsg.measurement = \"alertes\";\nmsg.payload = [\n    { valeur: 1, message: texte },\n    { type: \"intrusion\" }\n];\nreturn msg;",
+        "func": "\nconst texte = String(msg.payload).trim();\nif (texte === \"\") return null;\n\n// Étiquette selon le texte : anomalie de température ou intrusion (alertes de présence)\nconst type = texte.startsWith(\"ANOMALIE\") ? \"anomalie\" : \"intrusion\";\n\nmsg.measurement = \"alertes\";\nmsg.payload = [\n    { valeur: 1, message: texte },\n    { type: type }\n];\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2350,8 +2400,8 @@
         "retentionPolicyV18Flux": "",
         "org": "tdia2",
         "bucket": "smarthome",
-        "x": 830,
-        "y": 240,
+        "x": 750,
+        "y": 340,
         "wires": []
     },
     {
@@ -2432,6 +2482,300 @@
         "broker": "sc12broker000001",
         "x": 680,
         "y": 140,
+        "wires": []
+    },
+    {
+        "id": "t7_in_set",
+        "type": "mqtt in",
+        "z": "3a268a736cab7541",
+        "name": "T7 écoute set",
+        "topic": "tdia2-chaymae-oumayma/maison/+/+/set",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 270,
+        "y": 380,
+        "wires": [
+            [
+                "t7_fn"
+            ]
+        ]
+    },
+    {
+        "id": "t7_in_state",
+        "type": "mqtt in",
+        "z": "3a268a736cab7541",
+        "name": "T7 écoute state",
+        "topic": "tdia2-chaymae-oumayma/maison/+/+/state",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 280,
+        "y": 440,
+        "wires": [
+            [
+                "t7_fn"
+            ]
+        ]
+    },
+    {
+        "id": "t7_fn",
+        "type": "function",
+        "z": "3a268a736cab7541",
+        "name": "Attente confirmation 3 s",
+        "func": "const parts = msg.topic.split('/');\nconst kind = parts[parts.length - 1];\nconst key = parts[parts.length - 3] + '/' + parts[parts.length - 2];\nconst timers = context.get('timers') || {};\nif (kind === 'set') {\n    if (timers[key]) clearTimeout(timers[key]);\n    timers[key] = setTimeout(() => {\n        delete timers[key];\n        node.send({ payload: '⏳ ' + key + ' : en attente de confirmation' });\n    }, 3000);\n    context.set('timers', timers);\n    return null;\n}\nif (kind === 'state') {\n    if (timers[key]) {\n        clearTimeout(timers[key]);\n        delete timers[key];\n        context.set('timers', timers);\n    }\n    return { payload: '✔ ' + key + ' : confirmé' };\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 530,
+        "y": 400,
+        "wires": [
+            [
+                "t7_ui"
+            ]
+        ]
+    },
+    {
+        "id": "t7_ui",
+        "type": "ui-text",
+        "z": "3a268a736cab7541",
+        "group": "grp_salon_act",
+        "order": 10,
+        "width": 0,
+        "height": 0,
+        "name": "T7 statut commande",
+        "label": "Statut commande",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 770,
+        "y": 410,
+        "wires": []
+    },
+    {
+        "id": "an01in00000000001",
+        "type": "mqtt in",
+        "z": "an01tab000000001",
+        "name": "Températures (toutes pièces)",
+        "topic": "tdia2-chaymae-oumayma/maison/+/temperature",
+        "qos": "0",
+        "datatype": "utf8",
+        "broker": "sc12broker000001",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 100,
+        "wires": [
+            [
+                "an01fn00000000001"
+            ]
+        ]
+    },
+    {
+        "id": "an01fn00000000001",
+        "type": "function",
+        "z": "an01tab000000001",
+        "name": "Détecter anomalie",
+        "func": "// Détection d'anomalies de température : z-score sur une fenêtre glissante, un état par pièce\nconst N = 30;            // taille de la fenêtre (dernières mesures)\nconst K = 3;             // anomalie si l'écart à la moyenne dépasse K écarts-types\nconst MIN = 15;          // mesures minimum avant de détecter (après un démarrage)\nconst SIGMA_MIN = 0.2;   // plancher de l'écart-type (°C)\nconst DELAI_MS = 30000;  // délai minimal entre deux alertes d'une même pièce\nconst RECAL_MS = 20000;  // anomalie continue pendant ce délai : le nouveau niveau devient la référence\n\nif (msg.retain) return null;\nconst valeur = Number(String(msg.payload).trim());\nif (!Number.isFinite(valeur)) return null;\nconst parts = String(msg.topic).split('/');\nconst piece = parts[parts.length - 2];\nconst maintenant = Date.now();\n\nconst etats = context.get('etats') || {};\nconst e = etats[piece] || { fenetre: [], derniere: 0, debutAnormal: 0 };\nlet alerte = null;\nlet anormale = false;\n\nif (e.fenetre.length >= MIN) {\n  const n = e.fenetre.length;\n  const moyenne = e.fenetre.reduce((s, x) => s + x, 0) / n;\n  const variance = e.fenetre.reduce((s, x) => s + (x - moyenne) * (x - moyenne), 0) / n;\n  const sigma = Math.max(Math.sqrt(variance), SIGMA_MIN);\n  const z = Math.abs(valeur - moyenne) / sigma;\n  node.status({ fill: z > K ? 'red' : 'green', shape: 'dot', text: piece + ' : ' + valeur.toFixed(1) + ' (moy ' + moyenne.toFixed(1) + ', z ' + z.toFixed(1) + ')' });\n  if (z > K) {\n    anormale = true;\n    if (!e.debutAnormal) e.debutAnormal = maintenant;\n    if (maintenant - e.derniere >= DELAI_MS) {\n      e.derniere = maintenant;\n      alerte = { payload: 'ANOMALIE : température inhabituelle dans ' + piece + ' (' + valeur.toFixed(1) + ' °C, moyenne ' + moyenne.toFixed(1) + ' °C)' };\n    }\n    if (maintenant - e.debutAnormal >= RECAL_MS) {\n      // niveau durablement modifié : on repart de la valeur courante comme nouvelle référence\n      e.fenetre = [valeur];\n      e.debutAnormal = 0;\n      node.status({ fill: 'yellow', shape: 'ring', text: piece + ' : nouveau niveau ' + valeur.toFixed(1) + ', apprentissage' });\n    }\n  } else {\n    e.debutAnormal = 0;\n  }\n} else {\n  node.status({ fill: 'grey', shape: 'ring', text: piece + ' : apprentissage ' + e.fenetre.length + '/' + MIN });\n}\n\nif (!anormale) {\n  e.fenetre.push(valeur);\n  if (e.fenetre.length > N) e.fenetre.shift();\n}\netats[piece] = e;\ncontext.set('etats', etats);\nreturn alerte;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 100,
+        "wires": [
+            [
+                "an01out0000000001",
+                "an01dbg0000000001"
+            ]
+        ]
+    },
+    {
+        "id": "an01out0000000001",
+        "type": "mqtt out",
+        "z": "an01tab000000001",
+        "name": "maison/alerte (anomalie)",
+        "topic": "tdia2-chaymae-oumayma/maison/alerte",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "sc12broker000001",
+        "x": 750,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "an01dbg0000000001",
+        "type": "debug",
+        "z": "an01tab000000001",
+        "name": "Anomalie détectée",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 750,
+        "y": 130,
+        "wires": []
+    },
+    {
+        "id": "05b19c618e5fbf88",
+        "type": "telegram receiver",
+        "z": "5ffaefb0df0f243b",
+        "name": "",
+        "bot": "89cccb7c79230121",
+        "saveDataDir": "",
+        "filterCommands": false,
+        "hasinput": false,
+        "inputs": 0,
+        "handleallupdates": false,
+        "handleprocessupdates": false,
+        "x": 270,
+        "y": 260,
+        "wires": [
+            [
+                "2c12d26fbd45be58"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "2c12d26fbd45be58",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "tg_in",
+        "type": "mqtt in",
+        "z": "5ffaefb0df0f243b",
+        "name": "Alertes vers Telegram",
+        "topic": "tdia2-chaymae-oumayma/maison/alerte",
+        "qos": "1",
+        "datatype": "auto-detect",
+        "broker": "broker_local",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 380,
+        "wires": [
+            [
+                "tg_fn"
+            ]
+        ]
+    },
+    {
+        "id": "tg_fn",
+        "type": "function",
+        "z": "5ffaefb0df0f243b",
+        "name": "Préparer message Telegram",
+        "func": "// Alerte Telegram : un message de maison/alerte devient un message Telegram\nif (msg.retain) return null;\nconst texte = String(msg.payload === undefined ? '' : msg.payload).trim();\nif (!texte) return null;\nconst chatId = Number(env.get('TELEGRAM_CHAT_ID'));\nif (!Number.isFinite(chatId) || !chatId) {\n    node.status({ fill: 'red', shape: 'ring', text: 'TELEGRAM_CHAT_ID manquant' });\n    return null;\n}\nmsg.payload = { chatId: chatId, type: 'message', content: '🔔 SmartHome\\n' + texte };\nnode.status({ fill: 'green', shape: 'dot', text: 'transmis à Telegram : ' + texte.slice(0, 40) });\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 380,
+        "wires": [
+            [
+                "tg_dbg",
+                "12c60fa6a9aa9ed6"
+            ]
+        ]
+    },
+    {
+        "id": "tg_dbg",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "Aperçu message Telegram",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 720,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "12c60fa6a9aa9ed6",
+        "type": "telegram sender",
+        "z": "5ffaefb0df0f243b",
+        "name": "",
+        "bot": "89cccb7c79230121",
+        "haserroroutput": true,
+        "outputs": 2,
+        "x": 710,
+        "y": 460,
+        "wires": [
+            [],
+            [
+                "e01535f81ed109a5"
+            ]
+        ]
+    },
+    {
+        "id": "e01535f81ed109a5",
+        "type": "debug",
+        "z": "5ffaefb0df0f243b",
+        "name": "debug 4",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 940,
+        "y": 460,
         "wires": []
     }
 ]
